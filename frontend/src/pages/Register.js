@@ -1,4 +1,6 @@
 import { useNavigate } from "react-router-dom";
+import "../styles/Login.css";
+
 
 function Register() {
   const navigate = useNavigate();
@@ -9,45 +11,37 @@ function Register() {
   };
 
   return (
-    <div style={{ textAlign: "center", marginTop: "80px" }}>
+    <div className="login-container">
+      <div className="login-card">
       <h2>Register</h2>
 
       <div>
         <input
           type="text"
-          placeholder="Full Name"
-          style={{ padding: "10px", margin: "5px", width: "250px" }}
-        />
+          placeholder="Full Name"/>
       </div>
 
       <div>
         <input
           type="text"
-          placeholder="Username"
-          style={{ padding: "10px", margin: "5px", width: "250px" }}
-        />
+          placeholder="Username"/>
       </div>
 
       <div>
         <input
           type="password"
-          placeholder="Password"
-          style={{ padding: "10px", margin: "5px", width: "250px" }}
-        />
+          placeholder="Password"/>
       </div>
 
       <div>
         <input
           type="password"
-          placeholder="Confirm Password"
-          style={{ padding: "10px", margin: "5px", width: "250px" }}
-        />
+          placeholder="Confirm Password"/>
       </div>
 
       <button
-        onClick={handleRegister}
-        style={{ padding: "10px 20px", marginTop: "10px" }}
-      >
+        className="login-btn"
+        onClick={handleRegister}      >
         Register
       </button>
 
@@ -60,6 +54,7 @@ function Register() {
           Login
         </span>
       </p>
+    </div>
     </div>
   );
 }
