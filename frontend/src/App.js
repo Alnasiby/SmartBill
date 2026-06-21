@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import JoinFamily from "./pages/JoinFamily";
 import Dashboard from "./pages/Dashboard";
 import Bills from "./pages/Bills";
 import UploadBill from "./pages/UploadBill";
@@ -17,6 +18,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/join-family" element={<JoinFamily />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/bills" element={<Bills />} />
         <Route path="/upload-bill" element={<UploadBill />} />

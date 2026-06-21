@@ -1,82 +1,55 @@
-import Layout from "../components/Layout";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 
 function Bills() {
-  const bills = [
-    {
-      name: "Electricity Bill",
-      amount: "₹1200",
-      dueDate: "25-Jun-2026",
-      status: "Pending",
-    },
-    {
-      name: "Water Bill",
-      amount: "₹800",
-      dueDate: "22-Jun-2026",
-      status: "Paid",
-    },
-    {
-      name: "Internet Bill",
-      amount: "₹999",
-      dueDate: "28-Jun-2026",
-      status: "Pending",
-    },
-  ];
+  const [bills, setBills] = useState([]);
+
+  useEffect(() => {
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user || !user.household_id) {
+      console.error("No user or household found");
+      return;
+    }
+
+    axios
+      .get(`http://localhost:5000/api/bills/${user.household_id}`)
+      .then((res) => {
+        setBills(res.data);
+      })
+      .catch((err) => {
+        console.error("Error fetching bills:", err);
+      });
+  }, []);
 
   return (
-    <Layout>
-      <div
-        style={{
-          padding: "30px",
-          minHeight: "100vh",
-          backgroundColor: "#f4f7fc",
-        }}
-      >
-        <h1 style={{ color: "#1e3c72" }}>Bills Management</h1>
+    <div style={{ padding: "20px" }}>
+      <h2>Family Bills</h2>
 
-        <table
-          style={{
-            width: "100%",
-            backgroundColor: "white",
-            borderCollapse: "collapse",
-            marginTop: "20px",
-            borderRadius: "10px",
-            overflow: "hidden",
-            boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
-          }}
-        >
+      {bills.length === 0 ? (
+        <p>No bills found for this family.</p>
+      ) : (
+        <table border="1" cellPadding="10">
           <thead>
-            <tr style={{ backgroundColor: "#1e3c72", color: "white" }}>
-              <th style={{ padding: "12px" }}>Bill Name</th>
-              <th style={{ padding: "12px" }}>Amount</th>
-              <th style={{ padding: "12px" }}>Due Date</th>
-              <th style={{ padding: "12px" }}>Status</th>
+            <tr>
+              <th>Title</th>
+              <th>Amount</th>
+              <th>Status</th>
             </tr>
           </thead>
 
           <tbody>
-            {bills.map((bill, index) => (
-              <tr key={index}>
-                <td style={{ padding: "12px", textAlign: "center" }}>
-                  {bill.name}
-                </td>
-
-                <td style={{ padding: "12px", textAlign: "center" }}>
-                  {bill.amount}
-                </td>
-
-                <td style={{ padding: "12px", textAlign: "center" }}>
-                  {bill.dueDate}
-                </td>
-
-                <td style={{ padding: "12px", textAlign: "center" }}>
-                  {bill.status}
-                </td>
+            {bills.map((bill) => (
+              <tr key={bill.id}>
+                <td>{bill.title}</td>
+                <td>₹{bill.amount}</td>
+                <td>{bill.status || "Pending"}</td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
-    </Layout>
+      )}
+    </div>
   );
 }
 
